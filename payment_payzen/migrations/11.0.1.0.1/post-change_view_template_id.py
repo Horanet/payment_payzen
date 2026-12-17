@@ -20,4 +20,9 @@ def migrate(cr, version):
         payzen_acquirers = env['payment.acquirer'].with_context(active_test=False).search([
             ('provider', '=', 'payzen')
         ])
-        payzen_acquirers.write({'view_template_id': payzen_form.id})
+
+        payzen_acquirers.write({
+            'payzen_prod_api_password': "dummy",
+            'payzen_test_api_password':" dummy",
+            'view_template_id': payzen_form.id
+        })
